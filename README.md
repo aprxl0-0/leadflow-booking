@@ -57,3 +57,5 @@ Never edit the schema by hand and never use `ddl-auto=update`.
 Add a new file in `src/main/resources/db/migration/` named `V<next number>__what_it_does.sql`.
 Flyway runs it once on startup and records that it ran. Never edit a migration after it has run;
 add a new one instead.
+
+This is a ground-up redesign of an earlier single-client version I built for a grooming business. That version worked but had client details, prices and credentials hardcoded. This one serves any number of businesses from one deployment.
