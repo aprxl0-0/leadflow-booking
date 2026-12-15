@@ -1,0 +1,19 @@
+# Local MySQL for development: `docker compose up -d`
+# Reads DB_PORT, DB_USERNAME, DB_PASSWORD and DB_ROOT_PASSWORD from .env
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: leadflow-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: leadflow_booking
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - "${DB_PORT:-13306}:3306"   # DB_PORT on your PC -> 3306 inside the container (set DB_PORT in .env)
+    volumes:
+      - leadflow-mysql-data:/var/lib/mysql
+
+volumes:
+  leadflow-mysql-data:
